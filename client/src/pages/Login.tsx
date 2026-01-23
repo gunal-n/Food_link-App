@@ -21,6 +21,7 @@ const Login = () => {
       });
 
       localStorage.setItem('userId', response.data.user.id);
+      window.dispatchEvent(new Event("storage"));
       navigate('/home');
     } catch (err: any) {
       const errorMessage =
@@ -86,7 +87,10 @@ const Login = () => {
           </button>
 
           <div className="text-sm text-center">
-            <Link to="/register" className="font-medium text-red-600 hover:text-red-500">
+            <Link
+              to="/register"
+              className="font-medium text-red-600 hover:text-red-500"
+            >
               Don't have an account? Register
             </Link>
           </div>
