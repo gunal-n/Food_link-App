@@ -73,6 +73,7 @@ const DonateFood: React.FC = () => {
       if (response.status === 200 || response.status === 201) {
         setShowSuccess(true);
         setErrorMessage('');
+
         Swal.fire({
           icon: 'success',
           title: 'Thank you!',
@@ -105,15 +106,20 @@ const DonateFood: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen bg-cover bg-center flex items-center justify-center"
+      className="flex items-center justify-center min-h-screen px-4 py-10 bg-center bg-cover sm:px-6 lg:px-8"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
-      <div className="max-w-2xl w-full bg-white/90 p-8 rounded-xl shadow-md backdrop-blur-sm">
-        <h2 className="text-3xl font-bold text-center text-gray-800 mb-8">Donate Food</h2>
-        <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="w-full max-w-2xl p-5 shadow-md bg-white/90 sm:p-8 rounded-xl backdrop-blur-sm">
+        <h2 className="mb-6 text-2xl font-bold text-center text-gray-800 sm:text-3xl sm:mb-8">
+          Donate Food
+        </h2>
 
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Food Name */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Food Name</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Food Name
+            </label>
             <input
               type="text"
               name="foodName"
@@ -121,12 +127,15 @@ const DonateFood: React.FC = () => {
               onChange={handleChange}
               placeholder="e.g., Rice, Bread, Fruits"
               required
-              className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-md sm:py-3 sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Quantity */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Quantity</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Quantity
+            </label>
             <input
               type="text"
               name="quantity"
@@ -134,14 +143,17 @@ const DonateFood: React.FC = () => {
               onChange={handleChange}
               placeholder="e.g., 10 packs, 5 kg"
               required
-              className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-md sm:py-3 sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Food Type */}
           <div>
-            <label className="block mb-2 text-gray-700 font-medium">Is the food cooked or uncooked?</label>
-            <div className="flex gap-6">
-              <label className="flex items-center gap-2">
+            <label className="block mb-2 text-sm font-medium text-gray-700 sm:text-base">
+              Is the food cooked or uncooked?
+            </label>
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
+              <label className="flex items-center gap-2 text-sm sm:text-base">
                 <input
                   type="radio"
                   name="foodType"
@@ -152,7 +164,8 @@ const DonateFood: React.FC = () => {
                 />
                 Cooked
               </label>
-              <label className="flex items-center gap-2">
+
+              <label className="flex items-center gap-2 text-sm sm:text-base">
                 <input
                   type="radio"
                   name="foodType"
@@ -165,8 +178,11 @@ const DonateFood: React.FC = () => {
             </div>
           </div>
 
+          {/* Expiry Date */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Expiry Date</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Expiry Date
+            </label>
             <input
               type="date"
               name="expiryDate"
@@ -174,24 +190,30 @@ const DonateFood: React.FC = () => {
               onChange={handleChange}
               required
               min={new Date().toISOString().split('T')[0]}
-              className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-md sm:py-3 sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Location */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Location</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Location
+            </label>
             <input
               type="text"
               name="location"
               value={formData.location}
               onChange={handleChange}
               required
-              className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-md sm:py-3 sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Contact */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Contact Number</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Contact Number
+            </label>
             <input
               type="text"
               name="contact"
@@ -199,33 +221,41 @@ const DonateFood: React.FC = () => {
               onChange={handleChange}
               placeholder="10-digit number"
               required
-              className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full px-4 py-2 text-sm border border-gray-300 rounded-md sm:py-3 sm:text-base focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Notes */}
           <div>
-            <label className="block mb-1 text-gray-700 font-medium">Additional Notes</label>
+            <label className="block mb-1 text-sm font-medium text-gray-700 sm:text-base">
+              Additional Notes
+            </label>
             <textarea
               name="notes"
               value={formData.notes}
               onChange={handleChange}
               placeholder="e.g., keep refrigerated, contains nuts..."
-              className="w-full border border-gray-300 rounded-md px-4 py-2 resize-y min-h-[80px] focus:outline-none focus:ring-2 focus:ring-red-400"
+              className="w-full border border-gray-300 rounded-md px-4 py-2 sm:py-3 text-sm sm:text-base resize-y min-h-[90px] focus:outline-none focus:ring-2 focus:ring-red-400"
             />
           </div>
 
+          {/* Submit */}
           <button
             type="submit"
-            className="w-full bg-red-500 text-white py-2 rounded-md font-semibold hover:bg-red-600 transition duration-200"
+            className="w-full py-2 text-sm font-semibold text-white transition duration-200 bg-red-500 rounded-md sm:py-3 hover:bg-red-600 sm:text-base"
           >
             Submit Donation
           </button>
 
           {showSuccess && (
-            <p className="text-green-600 text-center mt-4">Donation submitted successfully!</p>
+            <p className="mt-4 text-sm text-center text-green-600 sm:text-base">
+              Donation submitted successfully!
+            </p>
           )}
           {errorMessage && (
-            <p className="text-red-600 text-center mt-4">{errorMessage}</p>
+            <p className="mt-4 text-sm text-center text-red-600 sm:text-base">
+              {errorMessage}
+            </p>
           )}
         </form>
       </div>

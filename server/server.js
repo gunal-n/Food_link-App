@@ -1,44 +1,47 @@
-import express from 'express';
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import cors from 'cors';
+import express from "express";
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import cors from "cors";
 
-// Load environment variables
+// Load env
 dotenv.config();
+
 const app = express();
 
-// Import routes
-import authRoutes from './routes/auth.js';
-import donationRoutes from './routes/donations.js';
-import userRoutes from './routes/users.js';
-import foodClaimRoutes from './routes/foodclaim.js'; // ✅ updated import
-
-// Middleware
-app.use(cors());
+// ✅ Middleware
 app.use(express.json());
 
-// API Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/donations', donationRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/claims', foodClaimRoutes); // ✅ updated path
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
 
-// Health check route
-app.get('/', (req, res) => {
-  res.send('🚀 Server is running!');
+// ✅ Routes
+import authRoutes from "./routes/auth.js";
+import donationRoutes from "./routes/donations.js";
+import userRoutes from "./routes/users.js";
+import foodClaimRoutes from "./routes/foodclaim.js";
+
+app.use("/api/auth", authRoutes);
+app.use("/api/donations", donationRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/claims", foodClaimRoutes);
+
+// ✅ Health check
+app.get("/", (req, res) => {
+  res.send("🚀 FoodLink server is running!");
 });
 
-// Connect to MongoDB and start server
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-.then(() => {
-  console.log("✅ MongoDB connected");
-  app.listen(process.env.PORT || 5000, () => {
-    console.log(`🚀 Server running on port ${process.env.PORT || 5000}`);
+// ✅ MongoDB Connect
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("✅ MongoDB connected");
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  })
+  .catch((err) => {
+    console.error("❌ MongoDB connection failed:", err.message);
   });
-})
-.catch(err => {
-  console.error("❌ MongoDB connection failed:", err);
-});

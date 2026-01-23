@@ -60,63 +60,96 @@ const Orders = () => {
   }, [userId]);
 
   if (loading) {
-    return <div className="max-w-7xl mx-auto px-4 py-8">Loading orders...</div>;
+    return <div className="px-4 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">Loading orders...</div>;
   }
 
   if (error) {
-    return <div className="max-w-7xl mx-auto px-4 py-8 text-red-600">{error}</div>;
+    return (
+      <div className="px-4 py-8 mx-auto text-red-600 max-w-7xl sm:px-6 lg:px-8">
+        {error}
+      </div>
+    );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-bold mb-6">Requests</h2>
+    <div className="px-4 py-6 mx-auto max-w-7xl sm:px-6 lg:px-8 sm:py-8">
+      <h2 className="mb-4 text-xl font-bold sm:text-2xl md:text-3xl sm:mb-6">
+        Requests
+      </h2>
+
       {orders.length === 0 ? (
-        <div className="text-center text-gray-600">
+        <div className="text-sm text-center text-gray-600 sm:text-base">
           No donations found. Start by donating food.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6">
           {orders.map((donation) => (
-            <div key={donation._id} className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex justify-between items-start mb-4">
+            <div
+              key={donation._id}
+              className="p-4 bg-white rounded-lg shadow-md sm:p-6"
+            >
+              {/* Donation Title */}
+              <div className="flex flex-col gap-2 mb-4 sm:flex-row sm:justify-between sm:items-start">
                 <div>
-                  <h3 className="text-xl font-semibold">{donation.foodName}</h3>
-                  <p className="text-gray-600">Quantity: {donation.quantity}</p>
-                  <p className="text-gray-600 capitalize">Type: {donation.foodType}</p>
+                  <h3 className="text-lg font-semibold sm:text-xl">
+                    {donation.foodName}
+                  </h3>
+                  <p className="text-sm text-gray-600 sm:text-base">
+                    Quantity: {donation.quantity}
+                  </p>
+                  <p className="text-sm text-gray-600 capitalize sm:text-base">
+                    Type: {donation.foodType}
+                  </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              {/* Donation Details */}
+              <div className="grid grid-cols-1 gap-4 mb-4 md:grid-cols-2">
+                {/* Left Side */}
                 <div className="space-y-2">
-                  <div className="flex items-center text-gray-600">
-                    <Clock className="h-5 w-5 mr-2" />
-                    <span>Expires: {new Date(donation.expiryDate).toLocaleDateString()}</span>
+                  <div className="flex items-center text-sm text-gray-600 sm:text-base">
+                    <Clock className="w-4 h-4 mr-2 sm:h-5 sm:w-5" />
+                    <span>
+                      Expires: {new Date(donation.expiryDate).toLocaleDateString()}
+                    </span>
                   </div>
-                  <div className="flex items-center text-gray-600">
-                    <MapPin className="h-5 w-5 mr-2" />
+
+                  <div className="flex items-center text-sm text-gray-600 sm:text-base">
+                    <MapPin className="w-4 h-4 mr-2 sm:h-5 sm:w-5" />
                     <span>{donation.location}</span>
                   </div>
                 </div>
 
+                {/* Requests Section */}
                 {donation.requests && donation.requests.length > 0 && (
-                  <div className="space-y-2 bg-gray-50 p-4 rounded-lg">
-                    <h4 className="font-medium">Requests:</h4>
+                  <div className="p-4 space-y-2 rounded-lg bg-gray-50">
+                    <h4 className="text-sm font-medium sm:text-base">
+                      Requests:
+                    </h4>
+
                     {donation.requests.map((req) => (
-                      <div key={req._id} className="mb-3 border-b pb-2">
-                        <div className="flex items-center text-gray-600">
-                          <User className="h-5 w-5 mr-2" />
+                      <div
+                        key={req._id}
+                        className="pb-2 mb-3 border-b last:border-b-0 last:pb-0"
+                      >
+                        <div className="flex items-center text-sm text-gray-600 sm:text-base">
+                          <User className="w-4 h-4 mr-2 sm:h-5 sm:w-5" />
                           <span>{req.requesterId?.name || 'Unknown User'}</span>
                         </div>
-                        {req.requesterId?.contact && (
-  <div className="flex items-center text-gray-600">
-    <Phone className="h-5 w-5 mr-2" />
-    <span>{req.requesterId.contact}</span>
-  </div>
-)}
 
-                        <div className="flex items-center text-gray-600">
-                          <Clock className="h-5 w-5 mr-2" />
-                          <span>Requested on: {new Date(req.requestedAt).toLocaleDateString()}</span>
+                        {req.requesterId?.contact && (
+                          <div className="flex items-center text-sm text-gray-600 sm:text-base">
+                            <Phone className="w-4 h-4 mr-2 sm:h-5 sm:w-5" />
+                            <span>{req.requesterId.contact}</span>
+                          </div>
+                        )}
+
+                        <div className="flex items-center text-sm text-gray-600 sm:text-base">
+                          <Clock className="w-4 h-4 mr-2 sm:h-5 sm:w-5" />
+                          <span>
+                            Requested on:{' '}
+                            {new Date(req.requestedAt).toLocaleDateString()}
+                          </span>
                         </div>
                       </div>
                     ))}
@@ -124,8 +157,9 @@ const Orders = () => {
                 )}
               </div>
 
+              {/* Notes */}
               {donation.notes && (
-                <p className="text-gray-600 mb-4">
+                <p className="mb-2 text-sm text-gray-600 sm:text-base">
                   <span className="font-medium">Notes:</span> {donation.notes}
                 </p>
               )}
@@ -138,4 +172,3 @@ const Orders = () => {
 };
 
 export default Orders;
-

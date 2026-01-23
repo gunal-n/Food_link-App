@@ -1,15 +1,21 @@
-// middleware/auth.js
-const jwt = require('jsonwebtoken');
+import jwt from "jsonwebtoken";
 
-module.exports = function (req, res, next) {
-  const token = req.header('Authorization');
-  if (!token) return res.status(401).json({ msg: 'No token, authorization denied' });
+const auth = (req, res, next) => {
+  const header = req.header("Authorization");
+
+  if (!header) {
+    return res.status(401).json({ msg: "No token, authorization denied" });
+  }
+
+  const token = header.startsWith("Bearer ") ? header.split(" ")[1] : header;
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded;
+    req.user = decoded; // { id: ... }
     next();
   } catch (err) {
-    res.status(400).json({ msg: 'Token is not valid' });
+    res.status(401).json({ msg: "Token is not valid" });
   }
 };
+
+export default auth;
